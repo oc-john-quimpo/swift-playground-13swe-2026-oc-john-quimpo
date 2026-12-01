@@ -4,7 +4,8 @@
 @main
 struct SwiftPlayground {
     static func main() {
-/// Function getValidatedInt
+
+        /// Function getValidatedInt
         func getValidatedInt(prompt: String, min: Int, max: Int) -> Int {
         while true {
             print(prompt, terminator: "")
@@ -12,9 +13,13 @@ struct SwiftPlayground {
                 return value
             }
             print("Invalid choice. Please enter a number between \(min) and \(max).")
+            }
         }
-    }
-}
+        
+        func clearScreen() {
+            print("\u{001B}[2J")
+        }
+    
         /// Standard measurement units
         enum MeasurementUnit: String, CaseIterable {
             case teaspoon = "t"
@@ -64,15 +69,15 @@ struct SwiftPlayground {
             print("3. Add a new recipe")
             print("0. Exit")
             
-            let choice = getValidatedInt(prompt: "\nEnter a choice: ", min: 0, max: 3)
+            let choice = getValidatedInt(prompt: "Please enter your choice: ", min: 0, max: 3)
             
             switch choice {
             case 1:
-                viewLastFiveRecipes()
+                print(viewLastFiveRecipes())
             case 2:
-                searchRecipesMenu()
+                print("searchRecipesMenu()")
             case 3:
-                addNewRecipe()
+                print("addNewRecipe()")
             case 0:
                 print("Goodbye!")
                 isRunning = false
@@ -81,5 +86,35 @@ struct SwiftPlayground {
             }
         }
     }
+
+    /// Displays up to the 5 most recently added recipes and allows viewing/editing one.
+    func viewLastFiveRecipes() {
+        print("\n--- LAST 5 ADDED RECIPES ---")
+        guard !recipes.isEmpty else {
+            print("No recipes stored yet.")
+            return
+        }
+        
+        // Grab the last 5 recipes in reverse chronological order (newest first)
+        let recentRecipes = Array(recipes.suffix(5).reversed())
+        
+        for (index, recipe) in recentRecipes.enumerated() {
+            print("\(index + 1). \(recipe.title)")
+        }
+        
+        let choice = getValidatedInt(
+            prompt: "\nEnter a recipe number to view (or 0 to go back): ",
+            min: 0,
+            max: recentRecipes.count
+        )
+        
+        if choice > 0 {
+            let selectedTitle = recentRecipes[choice - 1].title
+            if let actualIndex = recipes.firstIndex(where: { $0.title == selectedTitle }) {
+                print("display and optionally edit recipe func goes here")
+            }
+        }
+    }
+    run()
     }
 }
