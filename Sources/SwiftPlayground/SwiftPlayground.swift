@@ -41,5 +41,7 @@ struct SwiftPlayground {
             RecipeIngredient(quantity: "3", unit: .whole, name: "Bay leaves")
             ],
             instructions: "1. Marinate chicken in soy sauce and garlic for 20 minutes. 2. Brown chicken in a pan over medium heat. 3. Add vinegar, bay leaves, and pepper; simmer for 25 minutes until tender.")]
+
+            print(recipes)
     }
 }
