@@ -42,6 +42,33 @@ struct SwiftPlayground {
             ],
             instructions: "1. Marinate chicken in soy sauce and garlic for 20 minutes. 2. Brown chicken in a pan over medium heat. 3. Add vinegar, bay leaves, and pepper; simmer for 25 minutes until tender.")]
 
-            print(recipes)
+            func run() {
+        var isRunning = true
+        while isRunning {
+            print("\n========================================")
+            print("         RECIPE STORAGE SYSTEM")
+            print("========================================")
+            print("1. View the last 5 added recipes")
+            print("2. Search for a recipe")
+            print("3. Add a new recipe")
+            print("0. Exit")
+            
+            let choice = getValidatedInt(prompt: "\nEnter a choice: ", min: 0, max: 3)
+            
+            switch choice {
+            case 1:
+                viewLastFiveRecipes()
+            case 2:
+                searchRecipesMenu()
+            case 3:
+                addNewRecipe()
+            case 0:
+                print("Goodbye!")
+                isRunning = false
+            default:
+                break
+            }
+        }
+    }
     }
 }
