@@ -4,6 +4,17 @@
 @main
 struct SwiftPlayground {
     static func main() {
+/// Function getValidatedInt
+        func getValidatedInt(prompt: String, min: Int, max: Int) -> Int {
+        while true {
+            print(prompt, terminator: "")
+            if let input = readLine(), let value = Int(input){
+                return value
+            }
+            print("Invalid choice. Please enter a number between \(min) and \(max).")
+        }
+    }
+}
         /// Standard measurement units
         enum MeasurementUnit: String, CaseIterable {
             case teaspoon = "t"
